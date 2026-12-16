@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #1c1c1c;
+  color: #9a9a9a;
+  font-family: var(--font-plus-jakarta);
+  line-height: 1.55;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-size: 14px;
+}
+
+.site-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #8a8a8a;
+}
+
+.site-link:hover {
+  text-decoration-color: #ffffff;
+}
+
+.school-hover {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  outline: none;
+}
+
+.school-callout {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%);
+  width: max-content;
+}
+
+.school-hover:hover .school-callout,
+.school-hover:focus-visible .school-callout {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.school-callout-left {
+  left: auto;
+  right: calc(100% + 10px);
+  flex-direction: row-reverse;
+}
+
+.school-callout-left .school-arrow {
+  transform: scaleX(-1);
+}
+
+.school-arrow {
+  width: 52px;
+  height: 22px;
+  overflow: visible;
+  flex: none;
+}
+
+.school-callout img {
+  width: auto;
+  height: 40px;
+  max-width: none;
+}
+
+.school-callout img[src*="realora-logo"] {
+  height: 22px;
+}
+
+.school-callout img[src*="founder-university-badge"] {
+  height: 96px;
+  border-radius: 6px;
+}
+
+.school-arrow path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.school-hover:hover .school-arrow path,
+.school-hover:focus-visible .school-arrow path {
+  animation: draw-arrow 0.45s ease forwards;
+}
+
+.school-hover:hover .school-arrow path:last-child,
+.school-hover:focus-visible .school-arrow path:last-child {
+  animation-delay: 0.28s;
+}
+
+@keyframes draw-arrow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .school-callout {
+    left: calc(100% + 8px);
+  }
+
+  .school-hover-wrap {
+    display: inline;
+  }
+
+  .school-hover-wrap .school-callout {
+    position: static;
+    display: none;
+    margin-left: 8px;
+    transform: none;
+    vertical-align: middle;
+  }
+
+  .school-hover-wrap:hover .school-callout,
+  .school-hover-wrap:focus-visible .school-callout {
+    display: inline-flex;
+  }
+
+  .school-hover:has(.school-callout-left) {
+    display: inline-flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 6px;
+  }
+
+  .school-callout-left {
+    position: static;
+    display: none;
+    left: auto;
+    right: auto;
+    transform: none;
+  }
+
+  .school-hover:hover .school-callout-left,
+  .school-hover:focus-visible .school-callout-left {
+    display: inline-flex;
+  }
+
+  .school-arrow {
+    width: 28px;
+    height: 14px;
+  }
+
+  .school-callout img {
+    height: 28px;
+  }
+
+  .school-callout img[src*="founder-university-badge"] {
+    height: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-hover:hover .school-arrow path,
+  .school-hover:focus-visible .school-arrow path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
