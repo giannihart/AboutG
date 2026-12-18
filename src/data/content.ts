@@ -25,6 +25,7 @@ export type Entry = {
   meta?: string;
   note?: string;
   hoverImage?: HoverImage;
+  pastWork?: boolean;
 };
 
 export type Category = {
@@ -72,12 +73,12 @@ export const categories: Category[] = [
           },
         },
         meta: "Mar 2025 - Aug 2026",
-        note: "AI that generated and maintained developer documentation directly from a codebase. Built with a team of 8, ran founder-led sales (Primarily outbound with a 20% response rate, 3% close rate). Shut down in Aug 2026.",
+        note: "AI that generated and maintained developer documentation directly from a codebase. Built with a team of 8, ran founder-led sales/GTM & product UI/UX design. Primarily outbound sales with a 20% response rate and 3% close rate. Shut down in Aug 2026. ",
       },
       {
-        title: "",
+        title: "Founder-in-Residence, ",
         link: {
-          label: "Founder University",
+          label: "Founder University Cohort 12",
           href: "https://founder.university/",
           external: true,
           hoverImage: {
@@ -88,9 +89,26 @@ export const categories: Category[] = [
             side: "left",
           },
         },
-        after: ", Cohort 12",
         meta: "Mar 2025 - Jun 2025",
         note: "Jason Calacanis' accelerator program. Devscribe's first customers came from the accelerator.",
+      },
+      {
+        title: "Founder-in-Residence, Cal Poly Center for Innovation",
+        meta: "Jun 2025 - Aug 2025",
+        note: "Selected for Cal Poly's summer startup accelerator. Secured $10,000 in grant funding to finance early operations.",
+        pastWork: true,
+      },
+      {
+        title: "Business Strategy Analyst, CJ Affiliate",
+        meta: "Jul 2024 - Oct 2024",
+        note: "Onboarded 2,000+ publishers and partners through high-volume outreach. First intern in 20+ years selected to support the launch of a new Amazon Sellers Program.",
+        hoverImage: {
+          src: "/cj-logo.png",
+          alt: "CJ Affiliate logo",
+          width: 801,
+          height: 801,
+        },
+        pastWork: true,
       },
     ],
   },
@@ -127,20 +145,32 @@ export const categories: Category[] = [
           external: true,
         },
         meta: "Aug 2025",
-        note: "Cal Poly Center for Innovation & Entrepreneurship article on Devscribe",
+        note: "Cal Poly Center for Innovation & Entrepreneurship article on Devscribe.",
       },
     ],
   },
   {
-    title: "Tools",
+    title: "Skills",
     entries: [
       {
-        title: "Claude, Cursor, Muse",
-        meta: "How I build",
+        title: "AI and agents",
+        meta: "Claude, Claude Code, Cursor, Muse, agent design, prompt engineering, evals and measured acceptance, document extraction, structured outputs, human-in-the-loop systems.",
       },
       {
-        title: "Next.js, TypeScript, Tailwind, Supabase, Vercel",
-        meta: "What I build with",
+        title: "Product engineering",
+        meta: "Next.js, React, TypeScript, Tailwind, Framer Motion, design systems, portals and dashboards, state machines, native e-signing flows.",
+      },
+      {
+        title: "Backend and data",
+        meta: "Supabase, Postgres, row-level security, database schema design, migrations, REST APIs, webhooks, event logs and audit trails.",
+      },
+      {
+        title: "Infrastructure and deployment",
+        meta: "Vercel, build proofs, environment and secrets management, Stripe Connect, Persona identity verification, Resend, Bird SMS.",
+      },
+      {
+        title: "Go to market",
+        meta: "Founder-led sales, LinkedIn outbound, cold calling and email, pipeline generation, pricing and packaging, customer discovery, investor materials.",
       },
     ],
   },
@@ -170,8 +200,16 @@ export const interests = {
   ],
 } as const;
 
+export const backToTop = {
+  label: "Back to top",
+} as const;
+
+export const pastWorkToggle = {
+  collapsed: "View past work",
+  expanded: "Hide past work",
+} as const;
+
 export const contact = {
-  title: "Contact",
   links: [
     {
       label: "Email",
