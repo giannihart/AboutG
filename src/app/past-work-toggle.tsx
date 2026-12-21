@@ -8,7 +8,14 @@ export function PastWorkToggle({ children }: { children: ReactNode }) {
   const panelId = useId();
 
   return (
-    <div className="past-work">
+    <div className={expanded ? "past-work is-open" : "past-work"}>
+      <div
+        id={panelId}
+        className={expanded ? "past-work-panel is-open" : "past-work-panel"}
+        inert={!expanded}
+      >
+        <div className="past-work-entries">{children}</div>
+      </div>
       <button
         type="button"
         className="past-work-toggle"
@@ -18,13 +25,6 @@ export function PastWorkToggle({ children }: { children: ReactNode }) {
       >
         {expanded ? pastWorkToggle.expanded : pastWorkToggle.collapsed}
       </button>
-      <div
-        id={panelId}
-        className={expanded ? "past-work-panel is-open" : "past-work-panel"}
-        inert={!expanded}
-      >
-        <div className="past-work-entries">{children}</div>
-      </div>
     </div>
   );
 }

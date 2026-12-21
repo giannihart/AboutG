@@ -50,6 +50,12 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 0;
+  transition: gap 0.28s ease;
+}
+
+.past-work.is-open {
+  gap: 26px;
 }
 
 .past-work-toggle {
@@ -81,17 +87,14 @@ body {
   display: grid;
   grid-template-rows: 0fr;
   width: 100%;
-  margin-top: 0;
   opacity: 0;
   transition:
     grid-template-rows 0.28s ease,
-    margin-top 0.28s ease,
     opacity 0.28s ease;
 }
 
 .past-work-panel.is-open {
   grid-template-rows: 1fr;
-  margin-top: 26px;
   opacity: 1;
 }
 
@@ -300,6 +303,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .past-work,
   .past-work-panel {
     transition: none;
   }
